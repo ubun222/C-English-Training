@@ -1296,6 +1296,10 @@ char * removeParenthesesAndBrackets(char *str) {
             insideBrackets++;
         } else if (str[i] == '>') {
             insideBrackets--;
+        } else if (str[i] == '[') {
+            insideBrackets++;
+        } else if (str[i] == ']') {
+            insideBrackets--;
         } else if (isalpha(str[i])) {
             insidepronounce++;
         } else if (str[i] == '.') {
