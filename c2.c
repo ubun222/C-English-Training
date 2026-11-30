@@ -1256,16 +1256,16 @@ char * removealphas(char *str) {
    // strcpy(newstr,"");
     for (i = 0, j = 0; i < len; i++) {
         if (isalpha(str[i])) {
-            if(str[i+1]=='.' && ( !isascii(str[i+2]) || str[i+2]=='<' || str[i+2]=='('  ) ){
+            if(str[i+1]=='.' && ( !isascii(str[i+2]) || str[i+2]=='<' || str[i+2]=='(' || str[i+2]=='[' ) ){
                 i=i+2;
             }
-            else if(str[i+2]=='.' && ( isalpha(str[i+1]) && !isascii(str[i+3])  || str[i+3]=='<' || str[i+3]=='(' ) ){ //adj.(的例外
+            else if(str[i+2]=='.' && ( isalpha(str[i+1]) && !isascii(str[i+3])  || str[i+3]=='<' || str[i+3]=='(' || str[i+3]=='[' ) ){ //adj.(的例外
                 i=i+3;
             }
-            else if(str[i+3]=='.' && ( isalpha(str[i+2]) && !isascii(str[i+4])  || str[i+4]=='<' || str[i+4]=='(')  ){
+            else if(str[i+3]=='.' && ( isalpha(str[i+2]) && !isascii(str[i+4])  || str[i+4]=='<' || str[i+4]=='(' || str[i+4]=='[' )  ){
                 i=i+4;
             }
-            else if(str[i+4]=='.' && ( isalpha(str[i+3]) && !isascii(str[i+5])  || str[i+5]=='<' || str[i+5]=='(')  ){
+            else if(str[i+4]=='.' && ( isalpha(str[i+3]) && !isascii(str[i+5])  || str[i+5]=='<' || str[i+5]=='(' || str[i+5]=='[' )  ){
                 i=i+5;
             }
 
@@ -4482,6 +4482,14 @@ else if(input[s]=='('){
 }
 else if(input[s]==')'){
     strcat(newen,")");
+    strcat(newen,"\033[1m");
+}
+else if(input[s]=='['){
+    strcat(newen,"\033[0m");
+    strcat(newen,"[");
+}
+else if(input[s]==']'){
+    strcat(newen,"]");
     strcat(newen,"\033[1m");
 }
 else{
