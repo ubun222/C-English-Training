@@ -5132,7 +5132,7 @@ TheWordInfo = Getprops(ezh);
             strcat(bword,en);
             strcat(bword," ");
             strcat(bword,"\033[1m");
-            strcat(bword,zh);
+            strcat(bword,modify(zh));
             strcat(bword,"\033[0m");
             ////aprt(bword);
             /*word[0]='\0'; */
@@ -5366,7 +5366,7 @@ TheWordInfo = Getprops(ezh);
             }
             /*printf("%s\n",azh[0]);*/
             printf("\n\033[2m%s\n\033[0m",strs);
-            printf("\r\033[1m%s\033[0m\033[2m \033[3m‹› \033[0m",en);
+            printf("\r\033[1m%s\033[0m\033[2m \033[3m‹› \033[0m",modify(en));
             /***puts(en);***/
             cursor_position(&rowm,&colm);
             strcpy(bword,"");
@@ -5374,7 +5374,7 @@ TheWordInfo = Getprops(ezh);
             strcat(bword,en);
             strcat(bword," ");
             strcat(bword,"\033[1m");
-            strcat(bword,zh);
+            strcat(bword,modify(zh));
             strcat(bword,"\033[0m");
             ////aprt(bword);
             fflush(stdout);
