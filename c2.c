@@ -4875,9 +4875,9 @@ TheWordInfo = Getprops(ezh); //排序
             }
             
             if(ez=='2')
-            printf("\r\033[1m%s\033[0m\033[2m \033[3m‹› \033[0m",modify(en));
-            if(ez=='1')
             printf("\r\033[1m%s\033[0m\033[2m \033[3m‹› \033[0m",en);
+            if(ez=='1')
+            printf("\r\033[1m%s\033[0m\033[2m \033[3m‹› \033[0m",modify(en));
             //cursor_position(&rown,&coln);
             cursor_position(&rowm,&colm);
             /***puts(en);***/
