@@ -4875,9 +4875,9 @@ TheWordInfo = Getprops(ezh); //排序
             }
             
             if(ez=='2')
-            printf("\r\033[1m%s\033[0m\033[2m \033[3m‹› \033[0m",en);
-            if(ez=='1')
             printf("\r\033[1m%s\033[0m\033[2m \033[3m‹› \033[0m",modify(en));
+            if(ez=='1')
+            printf("\r\033[1m%s\033[0m\033[2m \033[3m‹› \033[0m",en);
             //cursor_position(&rown,&coln);
             cursor_position(&rowm,&colm);
             /***puts(en);***/
@@ -5123,17 +5123,26 @@ zm=zm-nmax;
 TheWordInfo = Getprops(ezh);
             }
             /*printf("%s\n",azh[0]);*/
-            printf("\r\033[1m%s\033[0m\033[2m \033[3m‹› \033[0m",en);
-            /***puts(en);***/
-
-            cursor_position(&rowm,&colm);
+            if(ez=='1'){
+            printf("\r\033[1m%s\033[0m\033[2m \033[3m‹› \033[0m",modify(en));
             strcpy(bword,"");
-
+            strcat(bword,zh);
+            strcat(bword," ");
+            strcat(bword,"\033[1m");
+            strcat(bword,modify(en));
+            strcat(bword,"\033[0m");
+            }
+            /***puts(en);***/
+            if(ez=='2'){
+            printf("\r\033[1m%s\033[0m\033[2m \033[3m‹› \033[0m",en);
+            strcpy(bword,"");
             strcat(bword,en);
             strcat(bword," ");
             strcat(bword,"\033[1m");
             strcat(bword,modify(zh));
             strcat(bword,"\033[0m");
+            }
+            cursor_position(&rowm,&colm);
             ////aprt(bword);
             /*word[0]='\0'; */
             /*memset(word,0,sizeof word); */
@@ -5366,16 +5375,26 @@ TheWordInfo = Getprops(ezh);
             }
             /*printf("%s\n",azh[0]);*/
             printf("\n\033[2m%s\n\033[0m",strs);
+            if(ez=='1'){
             printf("\r\033[1m%s\033[0m\033[2m \033[3m‹› \033[0m",modify(en));
-            /***puts(en);***/
-            cursor_position(&rowm,&colm);
             strcpy(bword,"");
-
+            strcat(bword,zh);
+            strcat(bword," ");
+            strcat(bword,"\033[1m");
+            strcat(bword,modify(en));
+            strcat(bword,"\033[0m");
+            }
+            if(ez=='2'){
+            printf("\r\033[1m%s\033[0m\033[2m \033[3m‹› \033[0m",en);
+            strcpy(bword,"");
             strcat(bword,en);
             strcat(bword," ");
             strcat(bword,"\033[1m");
             strcat(bword,modify(zh));
             strcat(bword,"\033[0m");
+            }
+            /***puts(en);***/
+            cursor_position(&rowm,&colm);
             ////aprt(bword);
             fflush(stdout);
             /***fgets(aword,2,stdin);***/
