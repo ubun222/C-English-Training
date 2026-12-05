@@ -7,7 +7,7 @@
 * 安装gcc编译器
 * ish需要额外的apk add build-base
 ```
-gcc c2.c
+gcc c.c
 ./a.out
 ```
 

@@ -3693,7 +3693,6 @@ BOOL ifPrompt=FALSE;
 void toPrompt(){
     ifPrompt=FALSE;
 }
-int yn2;
 int Read(){
 //struct WordInfo* TheWordInfo;
 ysv1='\x00';
@@ -3708,7 +3707,6 @@ int M;
     BOOL autosleep=TRUE;
 while(TRUE){
     leng3=strlen(aword);
-    yn2=leng3;
     //setitimer(ITIMER_REAL,&value0,NULL);
 
 //if(yi==yn){
@@ -5757,11 +5755,13 @@ getin=FALSE;
 cursor_position(&rowm,&colm);
 Read();
 //printf("\033[0m");
+if(flag!=TRUE){
 if(LINES_3_1>1)
 printf("\r\033[%dA",LINES_3_1-1);
-if((WIDTH_3_1+yn2)/col>WIDTH_3_1/col)
+if((WIDTH_3_1+strlen(aword))/col>WIDTH_3_1/col)
 printf("\r\033[1A");
-printf("\r%s%s%s",fragment1,EN_3,fragment2);
+printf("\r%s\033[4m%s\033[0m%s",fragment1,EN_3,fragment2);
+}
 //printf("\n%d %s",yn2,ZH_3);
 strcpy(bword,"");
 strcat(bword,EN_3);
