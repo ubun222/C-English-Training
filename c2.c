@@ -3693,7 +3693,7 @@ BOOL ifPrompt=FALSE;
 void toPrompt(){
     ifPrompt=FALSE;
 }
-
+int yn2;
 int Read(){
 //struct WordInfo* TheWordInfo;
 ysv1='\x00';
@@ -3708,6 +3708,7 @@ int M;
     BOOL autosleep=TRUE;
 while(TRUE){
     leng3=strlen(aword);
+    yn2=leng3;
     //setitimer(ITIMER_REAL,&value0,NULL);
 
 //if(yi==yn){
@@ -3986,7 +3987,6 @@ fflush(stdin);
 
 
 yn=strlen(yword);
-
 //printf("%s",yword);
 
 //printf("%d",yi);
@@ -4301,7 +4301,7 @@ bk=FALSE;
 }
 //printf("%d",yn);
 
-        if (yn==yi ){
+        if (yn==yi){
     //setitimer(ITIMER_REAL,&value0,NULL);
          //   printf("2222");
 if(getin==FALSE)
@@ -5190,7 +5190,6 @@ waiting=FALSE;
             }
             leng=-1;
 strcpy(cword,"");
-int yn=0;
 //free(yword);
 zword='\x00';
 yi=-1;
@@ -5443,7 +5442,6 @@ waiting=FALSE;
             }
             leng=-1;
 strcpy(cword,"");
-int yn=0;
 //free(yword);
 zword='\x00';
 yi=-1;
@@ -5542,7 +5540,6 @@ int origin_nends[NUM];
             }
       //  }
             flag=FALSE; 
-            //yn=0;
             strcpy(aword,"");
 
             strcpy(bot,"");
@@ -5760,10 +5757,12 @@ getin=FALSE;
 cursor_position(&rowm,&colm);
 Read();
 //printf("\033[0m");
-if(LINES_3-LINES_3_1>0)
-printf("\r\033[%dB",LINES_3-LINES_3_1);
-
-//printf("\n%s %s",EN_3,ZH_3);
+if(LINES_3_1>1)
+printf("\r\033[%dA",LINES_3_1-1);
+if((WIDTH_3_1+yn2)/col>WIDTH_3_1/col)
+printf("\r\033[1A");
+printf("\r%s%s%s",fragment1,EN_3,fragment2);
+//printf("\n%d %s",yn2,ZH_3);
 strcpy(bword,"");
 strcat(bword,EN_3);
 strcat(bword," ");
