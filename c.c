@@ -5788,6 +5788,14 @@ fflush(stdout);
    // fflush(stdout);
    // loading();
     }
+    else{
+        for (i=RAN_3;i<=num;i++){
+            nend[i]=nend[i+1];
+        }
+num--;
+//printf("\ncontinue\n");
+continue;
+}
 //    if(theline[0]!='\0'){
 //    break;
 
